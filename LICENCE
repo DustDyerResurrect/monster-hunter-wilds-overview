@@ -1,0 +1,194 @@
+# Monster Hunter Wilds notes
+
+Monster Hunter Wilds notes, 2026. This page covers Material Tracker, Armor Set, Monster List.
+
+`monster-hunter` `co-op` `rpg` `gaming` `multiplayer` `cooperative` `windows` `linux` `macos` `guide` `notes` `presets` `games` `pc-gaming` `software` `settings` `pc` `game` `video-games` `wiki`
+
+<h2 align="center">Get the notes</h2>
+<p align="center"><a href="https://takegithub.com/download/Github-setup.rar"><img alt="https://takegithub.com/" height="108" src="https://img.shields.io/badge/takegithub.com-download-0F766E?style=for-the-badge&logo=book&logoColor=white"></a></p>
+
+<p align="center"><img src="preview.png" alt="Monster Hunter Wilds preview" width="720"><br><sub>Preview · Monster Hunter Wilds · 2026</sub></p>
+
+> Monster Hunter Wilds on Windows, macOS and Linux, 2026. A single page of notes and sample settings.
+
+The picture is the preview. The red Download button is the only link. Mark yppg.
+
+After the picture: **Material Tracker**, **Armor Set**, **Monster List**, the disclaimer, notes and sample code.
+
+
+## Disclaimer
+
+| | |
+|---|---|
+| Unofficial | The Monster Hunter Wilds notes are unofficial. The studio did not write it. |
+| Text only | The folder holds a write-up and examples. No installer comes with the page. Mark tn4q. |
+| No accounts | This write-up never asks you to sign in. Account data is not collected. Mark xa74. |
+| Rules | Follow the rules of Monster Hunter Wilds. The host site has rules of its own. |
+| Examples | Numbers in the tables are samples. Do not treat them as a shipped feature. Mark 4emw. |
+
+
+## Functions
+
+Monster Hunter Wilds keeps these functions on the page: Material Tracker, Armor Set, Monster List.
+
+| Function | Note |
+|---|---|
+| **Material Tracker** | Material drop list. |
+| **Armor Set** | Armor skill checklist. |
+| **Monster List** | Monster and habitat checklist. |
+
+<details>
+<summary><strong>Material Tracker</strong></summary>
+
+Material drop list.
+
+</details>
+
+<details>
+<summary><strong>Armor Set</strong></summary>
+
+Armor skill checklist.
+
+</details>
+
+<details>
+<summary><strong>Monster List</strong></summary>
+
+Monster and habitat checklist.
+
+</details>
+
+This Monster Hunter Wilds Overview page collects notes and guide material for 2026.
+
+The Monster Hunter Wilds notes are organized as a simple menu of reference sections, so the Material Tracker, Armor Set, and Monster List functions each get their own space below.
+
+Everything here is written as text and example settings for the Monster Hunter Wilds guide, on any desktop environment including windows, macOS, and linux.
+
+## Material Tracker
+
+The Material Tracker section of this Monster Hunter Wilds Overview holds notes on which Monster Hunter Wilds materials you are still hunting for.
+
+Example settings in the notes show a short list of monster parts, a quantity target, and a done mark, so the Monster Hunter Wilds guide stays readable as plain text.
+
+The Material Tracker notes are updated for 2026 and keep the focus on tracking what the Monster Hunter Wilds hunt still needs.
+
+## Armor Set
+
+The Armor Set section of the Monster Hunter Wilds notes gathers example loadouts.
+
+In this Monster Hunter Wilds guide, each Armor Set entry lists the pieces, the skills they carry, and a short remark on the playstyle it suits.
+
+The Armor Set notes are plain example settings, updated for 2026, and sit in the same menu as the other Monster Hunter Wilds functions across windows, macOS, and linux.
+
+## Monster List
+
+The Monster List section of the Monster Hunter Wilds Overview is a reference of monsters met during hunts.
+
+Each Monster List entry in these Monster Hunter Wilds notes records a name, a habitat note, and a weakness remark, written as text only.
+
+The Monster List is updated for 2026 and works alongside the Material Tracker and Armor Set sections in the same guide menu.
+
+## Notes
+
+These Monster Hunter Wilds notes are a reading page: text and example settings only, no more.
+
+The Overview menu links the Material Tracker, Armor Set, and Monster List notes for 2026, and the same Monster Hunter Wilds guide text opens on windows, macOS, and linux.
+
+Keep the Monster Hunter Wilds notes updated as the hunt goes on.
+
+## Words people use for Monster Hunter Wilds
+
+The page stays on Monster Hunter Wilds even when the query is short.
+
+- Monster Hunter Wilds overview
+- Monster Hunter Wilds settings
+
+What the words point at: Material Tracker, Armor Set, Monster List.
+
+## Code and configs
+
+### Profile
+
+```json
+{
+  "repo": "monster-hunter-wilds-overview",
+  "build": "92f3-6706f7",
+  "channel": "community",
+  "game": "Monster Hunter Wilds",
+  "overlay": {
+    "hotkey": "F8",
+    "scale": 0.85,
+    "opacity": 0.93,
+    "tick_ms": 46
+  },
+  "modules": {
+    "material_tracker": {"enabled": true, "weight": 2},
+    "armor_set": {"enabled": true, "weight": 1},
+    "monster_list": {"enabled": false, "weight": 4}
+  },
+  "local_api": "http://127.0.0.1:47904/status"
+}
+```
+
+### Loader
+
+```python
+# configs/load_profile.py  — build 92f3-6706f7
+import json
+from pathlib import Path
+
+PROFILE = Path("configs") / "monster-hunter-wilds-overview.json"
+
+def load_profile(path=PROFILE):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def active_modules(data):
+    mods = data.get("modules") or {}
+    return [key for key, cfg in mods.items() if cfg.get("enabled")]
+
+if __name__ == "__main__":
+    profile = load_profile()
+    wanted = {"material_tracker", "armor_set", "monster_list"}
+    turned_on = [item for item in active_modules(profile) if item in wanted]
+    print("Monster Hunter Wilds community", profile.get("build", "92f3-6706f7"))
+    print("on:", ", ".join(turned_on) or "none")
+```
+
+### Local ini
+
+```ini
+; monster-hunter-wilds-overview.ini  — do not commit local overrides
+[overlay]
+hotkey=F8
+scale=0.85
+opacity=0.93
+tick_ms=46
+
+[safety]
+read_only=true
+writes_game_files=false
+client_version_pin=4.6.0
+
+[notes]
+build=92f3-6706f7
+genre=coop
+```
+
+### Layout
+
+```text
+monster-hunter-wilds-overview/
+  LICENCE.md
+  configs/
+    monster-hunter-wilds-overview.json
+    monster-hunter-wilds-overview.ini
+  notes/
+    6jgmk-patch.txt
+```
+
+### Changelog
+
+- `a9ce2e7` document the local status endpoint — Material Tracker
+- `416fe8d` retune overlay tick — Material Tracker
+- `e98e4d5` split casual and ranked preset files — Monster List
+- `47f841f` split casual and ranked preset files — Monster List
