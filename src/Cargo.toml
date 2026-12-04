@@ -1,0 +1,7 @@
+[package]
+name = "monster_hunter_wilds_overview"
+version = "0.3.11"
+edition = "2021"
+
+[dependencies]
+# page-9mqb-8b5b5f
